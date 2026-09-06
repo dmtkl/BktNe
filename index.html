@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>Gửi người anh thương ❤️</title>
+  <!-- Google Fonts: Quicksand & Dancing Script -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Montserrat:wght@300;400;500;600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Background Music Element -->
+  <audio id="bgMusic" preload="auto" loop playsinline>
+    <source src="audio/love_song.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- Canvas Nền: Ma Trận Chữ Rơi Lãng Mạn (Matrix Rain) -->
+  <canvas id="matrixCanvas"></canvas>
+
+  <!-- Canvas Trái Tim Hạt Ánh Sáng Lung Linh (Glowing Particle Heart) -->
+  <canvas id="heartCanvas"></canvas>
+
+  <!-- Canvas Pháo Hoa & Bụi Sao (Sparkles & Confetti) -->
+  <canvas id="sparkleCanvas"></canvas>
+
+  <!-- Lớp Màn Chắn Bắt Đầu (Đảm bảo tự phát âm thanh mượt mà trên iPhone & Android) -->
+  <div id="startOverlay" class="overlay active">
+    <div class="gift-box-wrapper">
+      <div class="heart-pulse-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+        </svg>
+      </div>
+      <div class="start-badge" id="introBadge">Bất ngờ dành cho em ✨</div>
+      <h2 class="start-title" id="introHeading">Chạm vào màn hình để mở</h2>
+      <p class="start-hint" id="introHint">Bật âm lượng lên một chút nha 🎧</p>
+      <button id="startBtn" class="pulse-button">
+        <span>Mở món quà bí mật</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Container Khu Vực Đếm Ngược & Câu Chữ Tỏ Tình -->
+  <main id="contentContainer" class="content-container">
+    
+    <!-- Đếm ngược 3 - 2 - 1 -->
+    <div id="countdownBox" class="countdown-box hidden">
+      <span id="countdownNumber" class="countdown-number">3</span>
+    </div>
+
+    <!-- Dòng thông điệp hiển thị tuần tự -->
+    <div id="messageBox" class="message-box hidden">
+      <p id="messageText" class="message-text"></p>
+    </div>
+
+    <!-- Khung Tỏ Tình Chốt & Nút Chọn (Làm bạn gái Anh nhé) -->
+    <div id="proposalBox" class="proposal-box hidden">
+      <div class="proposal-frame">
+        <div class="sparkle-stars">✨ ✨ ✨</div>
+        <h1 id="proposalQuestion" class="proposal-question">Làm bạn gái Anh nhé</h1>
+        <div class="action-buttons">
+          <button id="btnYes" class="btn-action btn-yes">Em đồng ý ❤️</button>
+          <button id="btnNo" class="btn-action btn-no">Không thèm 😜</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Khung Thông Báo Thành Công Sau Khi Bấm Đồng Ý -->
+    <div id="successCard" class="success-card hidden">
+      <div class="success-icon">💖</div>
+      <h2 id="successTitle" class="success-title">Yêu em rất nhiều! 🥰</h2>
+      <p id="successMessage" class="success-message">Cảm ơn em vì đã đồng ý! Từ hôm nay anh sẽ luôn ở bên, che chở và làm cho em hạnh phúc mỗi ngày.</p>
+      <div class="signature">Forever With You ✨</div>
+    </div>
+
+  </main>
+
+  <!-- Nút Bật/Tắt Âm Lượng Nhỏ Gọn Ở Góc Màn Hình -->
+  <button id="musicToggle" class="music-toggle hidden" aria-label="Bật tắt nhạc">
+    <svg id="musicIconOn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+      <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+    </svg>
+    <svg id="musicIconOff" class="hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+      <line x1="23" y1="9" x2="17" y2="15"></line>
+      <line x1="17" y1="9" x2="23" y2="15"></line>
+    </svg>
+  </button>
+
+  <!-- File Cấu Hình & Kịch Bản JavaScript -->
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
